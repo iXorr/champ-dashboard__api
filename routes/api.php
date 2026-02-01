@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BoardController;
+
+Route::post('login', [AuthController::class, 'login']);
+Route::post('register', [AuthController::class, 'register']);
+
+Route::get('boards', [BoardController::class, 'getPublic']);
+
+Route::middleware('auth:sanctum')->group(function() {
+    Route::post('boards', [BoardController::class, 'store']);
+    Route::post('boards/{board}/publish', [BoardController::class, 'publishBoard']);
+    Route::post('boards/{board}/like', [BoardController::class, 'likeBoard']);
+    
+    Route::get('my-boards', [BoardController::class, 'getPrivate']);
+    Route::get('allowed-boards', [BoardController::class, 'getAllowed']);
+
+
+    Route::get('boards/{board}', [BoardController::class, 'show']);
+
+    Route::post('allow-board', [BoardController::class, 'allowBoard']);
+});
