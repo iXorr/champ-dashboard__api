@@ -92,7 +92,7 @@ class BoardController extends Controller
 
     public function publishBoard(Request $request, Board $board)
     {
-        $board->update(['public_hash' => '12345']);
+        $board->update(['public_hash' => 'hash-for-' . $board->id]);
         
         return response()->json([
             'message' => 'Board published'

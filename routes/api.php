@@ -5,11 +5,20 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BoardController;
+use App\Events\ReverbTest;
 
 Route::post('login', [AuthController::class, 'login']);
 Route::post('register', [AuthController::class, 'register']);
 
 Route::get('boards', [BoardController::class, 'getPublic']);
+Route::get('reverb/test', function () {
+    ReverbTest::dispatch([
+        'message' => 'It works',
+        'time' => now()->toIso8601String(),
+    ]);
+
+    return response()->json(['status' => 'sent']);
+});
 
 Route::middleware('auth:sanctum')->group(function() {
     Route::post('boards', [BoardController::class, 'store']);
