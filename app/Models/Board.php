@@ -12,7 +12,12 @@ class Board extends Model
     protected $fillable = [
         'user_id',
         'title',
-        'public_hash'
+        'public_hash',
+        'shapes',
+    ];
+
+    protected $casts = [
+        'shapes' => 'array',
     ];
 
     public function user()

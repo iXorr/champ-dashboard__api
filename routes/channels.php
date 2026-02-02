@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Broadcast;
+use App\Models\Board;
+use App\Models\BoardUser;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,4 +17,18 @@ use Illuminate\Support\Facades\Broadcast;
 
 Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
+});
+
+Broadcast::channel('boards.{boardId}', function ($user, $boardId) {
+    $isOwner = Board::where('id', $boardId)
+        ->where('user_id', $user->id)
+        ->exists();
+
+    if ($isOwner) {
+        return true;
+    }
+
+    return BoardUser::where('board_id', $boardId)
+        ->where('user_id', $user->id)
+        ->exists();
 });

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Board;
 use App\Models\BoardUser;
+use App\Events\BoardShapesUpdated;
 
 class BoardController extends Controller
 {
@@ -16,6 +17,27 @@ class BoardController extends Controller
             'board' => $board
             // в будущем, со всеми shapes
         ], 200);
+    }
+
+    public function update(Request $request, Board $board)
+    {
+        $data = $request->validate([
+            'shapes' => 'nullable|array',
+        ]);
+
+        $board->update([
+            'shapes' => $data['shapes'] ?? [],
+        ]);
+
+        event(new BoardShapesUpdated(
+            $board->id,
+            $board->shapes ?? []
+        ));
+
+        return response()->json([
+            'message' => 'all right',
+            'shapes' => $board->shapes ?? [],
+        ]);
     }
 
     public function getAllowed(Request $request)
@@ -127,3 +149,5 @@ class BoardController extends Controller
         ], 201);
     }
 }
+
+
