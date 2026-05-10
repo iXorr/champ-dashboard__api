@@ -25,8 +25,7 @@ class BoardShapesUpdated implements ShouldBroadcastNow
 
     public function broadcastOn(): array
     {
-        return [new Channel('boards.test')];
-        // return [new Channel('boards.' . $this->boardId)];
+        return [new Channel('boards.' . $this->boardId)];
     }
 
     public function broadcastAs(): string
