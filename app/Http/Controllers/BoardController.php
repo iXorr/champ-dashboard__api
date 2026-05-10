@@ -112,6 +112,30 @@ class BoardController extends Controller
         ]);
     }
 
+    public function getByHash(Request $request, $hash)
+    {
+        $user = $request->user();
+        $userId = $user?->id;
+
+        $board = Board::with('user')
+            ->withCount('likedBy')
+            ->when($userId, function ($q) use ($userId) {
+                $q->withCount([
+                    'likedBy as liked_by_me' => fn($q) =>
+                        $q->where('boards_likes.user_id', $userId),
+                ]);
+            }, function ($q) {
+                $q->selectRaw('0 as liked_by_me');
+            })
+            ->where('public_hash', $hash)
+            ->firstOrFail();
+
+        return response()->json([
+            'isOk' => true,
+            'board' => $board
+        ], 200);
+    }
+
     public function publishBoard(Request $request, Board $board)
     {
         $board->update(['public_hash' => 'hash-for-' . $board->id]);

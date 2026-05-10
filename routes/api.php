@@ -11,6 +11,7 @@ Route::post('login', [AuthController::class, 'login']);
 Route::post('register', [AuthController::class, 'register']);
 
 Route::get('boards', [BoardController::class, 'getPublic']);
+Route::get('board/{hash}', [BoardController::class, 'getByHash']);
 
 Route::post('reverb/test', function (Request $request) {
     ReverbTest::dispatch([
