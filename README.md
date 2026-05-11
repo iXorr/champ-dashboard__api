@@ -1,58 +1,12 @@
-## Полезные заметки
+# Dashboard API and WS service
 
-### Краткая инструкция по работе с сервером (REST)
+![Composer](https://img.shields.io/badge/Composer-%23885630.svg?style=for-the-badge&logo=composer&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white)
+![Laravel Reverb](https://img.shields.io/badge/Laravel%20Reverb-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
 
-Базовый URL:
-```text
-http://localhost:8000/api
-```
+## DESCRIPTION
 
-Базовые заголовки для всех запросов:
-```text
-Accept: application/json
-Content-Type: application/json
-ClientId: <ваш_логин>
-```
+A Laravel-based dashboard service with REST API support and real-time WebSocket events powered by Laravel Reverb.
 
-После логина добавляй:
-```text
-Authorization: Bearer <token>
-```
-
-### Рабочий порядок
-
-1. Зарегистрировать пользователя:
-```http
-POST /register
-{
-  "name": "test",
-  "email": "test@mail.com",
-  "password": "12345678"
-}
-```
-
-2. Авторизоваться и сохранить `token`:
-```http
-POST /login
-{
-  "email": "test@mail.com",
-  "password": "12345678"
-}
-```
-
-3. Основные защищённые запросы:
-- `GET /my-boards` - мои доски;
-- `GET /allowed-boards` - доски с доступом;
-- `POST /boards` с `{"title":"My board"}` - создать доску;
-- `POST /boards/{id}/publish` - сделать доску публичной;
-- `POST /boards/{id}/like` - поставить лайк;
-- `POST /allow-board` с `{"user_email":"user@mail.com","board_id":1}` - выдать доступ;
-- `GET /boards/{id}` - получить одну доску;
-- `PUT /boards/{id}` с `{"shapes":[...]}` - сохранить shapes.
-
-4. Публичные доски доступны без токена:
-- `GET /boards`.
-
-Частые ошибки:
-- `401` - нет или неверный `Authorization`;
-- `422` - ошибка валидации (смотри поле `errors` в JSON-ответе).
+The project includes entities such as users, boards, and shapes, allowing real-time synchronization and interaction between connected clients.
