@@ -34,4 +34,6 @@ Route::middleware('auth:sanctum')->group(function() {
     Route::put('boards/{board}', [BoardController::class, 'update']);
     Route::post('boards/{board}', [BoardController::class, 'update']);
     Route::post('allow-board', [BoardController::class, 'allowBoard']);
+
+    Route::delete('boards/{board}', [BoardController::class, 'delete']);
 });

@@ -172,6 +172,19 @@ class BoardController extends Controller
             'board' => $board
         ], 201);
     }
+
+    public function delete(Request $request, Board $board)
+    {
+        if ($board->user_id !== $request->user()->id) {
+            return response()->json([
+                'message' => 'Forbidden'
+            ], 403);
+        }
+
+        $board->delete();
+        
+        return response()->json([
+            'message' => 'deleted'
+        ], 201);
+    }
 }
-
-
